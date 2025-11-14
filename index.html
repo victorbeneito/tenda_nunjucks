@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestión de Productos</title>
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <style>
+        body {
+            padding: 2rem;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 0 8px #ddd;
+        }
+
+        .list-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 0 8px #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="mb-4">Gestión de Productos</h1>
+
+        <section class="form-section">
+            <h2>Crear nuevo producto</h2>
+            <form action="/productos" method="POST">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre del producto</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required />
+                </div>
+                <div class="mb-3">
+                    <label for="descripcion" class="form-label">Descripción</label>
+                    <textarea class="form-control" id="descripcion" name="descripcion" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="precio" class="form-label">Precio (€)</label>
+                    <input type="number" step="0.01" min="0" class="form-control" id="precio" name="precio" required />
+                </div>
+                <div class="mb-3">
+                    <label for="cantidad" class="form-label">Cantidad en stock</label>
+                    <input type="number" min="0" class="form-control" id="cantidad" name="cantidad" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Guardar producto</button>
+            </form>
+        </section>
+
+        <section class="list-section mt-5">
+            <h2>Listado de productos</h2>
+            <ul id="lista-productos" class="list-group">
+                <!-- Aquí se cargarán dinámicamente los productos -->
+                {% if productos.length > 0 %}
+                {% for producto in productos %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ producto.nombre }}</strong> - {{ producto.descripcion }}<br />
+                        Precio: €{{ producto.precio }} | Stock: {{ producto.cantidad }}
+                    </div>
+                    <div>
+                        <a href="/productos/{{ producto._id }}/editar" class="btn btn-sm btn-warning me-2">Editar</a>
+                        <form action="/productos/{{ producto._id }}?_method=DELETE" method="POST"
+                            style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+                {% else %}
+                <li class="list-group-item">No hay productos registrados.</li>
+                {% endif %}
+            </ul>
+        </section>
+    </div>
+
+    <!-- Bootstrap JS al final del body -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
